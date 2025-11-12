@@ -1,0 +1,74 @@
+﻿@page
+@model GestionProductosASPNet.Pages.Productos.IndexModel
+
+@{
+    ViewData["Title"] = "Lista Productos";
+}
+
+<h1>Lista Productos</h1>
+
+<p>
+    <a asp-page="Create">Agregar Producto</a>
+</p>
+
+<form asp-page="./Index" method="get">
+    <div class="form-actions no-color">
+        <p>
+            <select asp-items="Model.listaCategorias" name="categoriaFiltrado" value="@Model.filtradoActual">Categoría:</select>
+            <input type="submit" value="Filtrar" class="btn btn-primary" />
+        </p>
+    </div>
+
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Producto[0].productoID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Producto[0].nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Producto[0].precio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Producto[0].categoria)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Producto) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.productoID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.precio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.categoria)
+            </td>
+            <td>
+                <a asp-page="./Delete" asp-route-id="@item.productoID">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td><b>Promedio:</b></td>
+            <td></td>
+            @if (@Model.Producto.Count <= 0) { <td>0.00</td> }
+            else
+            {
+                <td>@Model.Producto.Average(p => p.precio).ToString("0.00")</td>
+            }
+        </tr>
+    </tfoot>
+</table>

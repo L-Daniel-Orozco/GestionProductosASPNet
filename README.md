@@ -24,5 +24,5 @@ La aplicación permite lo siguiente:
 
 ### Ejecución
 
-* Abrir archivo solución GestionProductosWinForm.sln con Visual Studio.
+* Abrir archivo solución GestionProductosASPNet.sln con Visual Studio.
 * Iniciar aplicación en modo de prueba desde IDE (Start).
